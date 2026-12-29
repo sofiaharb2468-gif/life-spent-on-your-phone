@@ -2,8 +2,225 @@
 <html>
     <head>
         <title>How Much of Your Life is Spent on Your Phone?</title>
+        <style> #squares {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            max-width: 900px;
+            margin-top: 15px;} 
+            .square { width: 50px; height: 50px; background: rgb(179, 180, 189); /*Gray for remaining years */
+            border-radius: 3px; }
+            .colored {
+                background-color:rgb(47, 0, 255); /*Blue for years spent on phone */
+        }</style>
+        <style>
+            body {
+                font-family: system-ui, -apple-system, sans-serif;
+                background-color:rgb(245, 241, 220);
+                margin: 40px auto;
+                width: 860px;
+                padding: 0 20px;
+                line-height: 1.5;
+            }
+            .question {
+                font-weight: bold;
+                font-size: 1.15rem;
+                margin-top: 28px;
+                margin-bottom: 12px;
+            }
+            .answers {
+                margin-bottom: 20px;
+            }
+            .answers label {
+                display: block;
+                border: 1px solid black;
+                border-radius: 8px;
+                padding: 10px 14px;
+                margin-bottom: 8px;
+            }
+            #submit {
+                background-color: rgb(66, 66, 255);
+                color: white;
+                border-radius: 10px;
+                padding: 10px 20px;
+                margin-top: 10px;
+            }
+            
+        </style>
     </head>
     <body>
-        <p> As a society that is advanced in technology, we spend an absurd amount of time on screens</p>
+       <h1> How Much of Your Life is Spent on Your Phone?</h1>
+        <h3>With your limited time on Earth, as the average lifespan is 80 years, every hour counts.</h3>
+        <p> As a society that is advanced in technology, we spend an absurd amount of time on screens.</p>
+        <p>Think about how much time you spend scrolling daily.... It adds up more thank you think!</p>
+        <h4> How Much Time is Wasted?</h4>
+        <p> The average screen time for a teen is 8 hours and 39 minutes per day! (according to <a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/average-amounts-of-screen-time/?srsltid=AY6E963QwXkZB-Beo1ImmkH_xlXi37KtweDQqPD0E1Vw5TKtUnG86jNq">The American Academy of Pediatrics</a>)</p>
+        <p> Try the slider! See how much your own screentime impacts the years you have.</p>
+        <input type="range" id="size" min="0" max="24" value="8">
+        <p>Hours spent: <span id="hours">8</span></p>
+        <p>Percentage of Life: <span id="percent">0</span>%</p>
+        <div id="squares"></div>
+        <script>
+            const slider =
+            document.getElementById("size");
+            const hours =
+            document.getElementById("hours");
+            const percent =
+            document.getElementById("percent");
+               
+                const squaresContainer = document.getElementById("squares");
+                function updateDisplay() {
+                    const currentHours = slider.value;
+                    hours.textContent = currentHours;
+                    //Math: percentage and years out of 80
+                    const lifePercent = Math.round(currentHours/24*100);
+                    const yearsOnPhone = Math.round((currentHours/24)*80);
+                    percent.textContent = lifePercent;
+                    // Clear old squares before drawing new ones
+                    squaresContainer.innerHTML = "";
+                    //Loop 80 times to create 80 squares
+                    for(let i=0;i<80;i++) {
+                        const square = document.createElement("div");
+                        square.classList.add("square")
+                        // Color in the square if it's within the years spent on the phone
+                        if (i < yearsOnPhone) {square.classList.add("colored");}
+                        squaresContainer.appendChild(square);
+                    }
+                }
+                // Update whenever the slider moves 
+                slider.addEventListener("input", updateDisplay);
+                // Run once when the page first loads so the 80 squares appear immediately
+                updateDisplay();
+
+        </script>
+        <p> The Blue is how many years are are wasted. Look at how little time you have left (in the Gray).</p>
+        <p> If the average teen spends 8 hours a day on their phone, that is 27 years of their life gone!</p>
+        <p> After eating, sleeping, and working, there is little time left for other things. </p>
+        <p> "[This free time] is where you tick the boxes on your bucket list. This is where you pursue your passions and travel the world and leave your mark. How you spend your time is going to determine the quality of your life. 
+            <b>What you do with it will quite literally determine the kind of person you become." -Dino Ambrosi TedxLagunaBlancaSchool</b>
+        <h3> What do you want to do with that free time?</h3>
+        <p> Really think about that? What kind of person do you want to become?</p>
+        <p> Now, when you thought of how you wanted to invest your time, ... you probably didn't think of the hours you spent on your phone. We say that are screens are not worth that much of your time, but the in reality there is a stark difference. We actually give them time that we didn't intend to. This difference was not an accident, but rather Social Media's business model.</p>
+        <h2> Attention Span</h2>
+        <p> Now it is Quiz time! Put in your best guesses.</p>
+        <div id="quiz"></div>
+        <button id="submit">Submit</button>
+        <div id="results"></div>
+        <script>
+            const quizContainer = document.getElementById('quiz');
+            const resultsContainer = document.getElementById('results');
+            const submitButton = document.getElementById('submit');
+            const myQuestions = [
+                {
+                question: "How many seconds do people spend on a webpage on average?",
+                answers: {
+                    a: "5 seconds",
+                    b: "15 seconds",
+                    c: "1 minute",
+                    d: "5 minutes"
+                },
+                correctAnswer: "b"
+            },
+            {
+                question: "True or false: The average TickTock video is 15 seconds long.",
+                answers: {
+                    a: "True",
+                    b: "False"
+                },
+                correctAnswer: "a"
+            }
+            ];
+            function buildQuiz() {
+                // variable to store the HTMl output 
+                const output = [];
+
+                // for each question...
+                myQuestions.forEach(
+                    (currentQuestion, questionNumber) => {
+                        // variable to store the list of possible answers
+                        const answers = [];
+
+                        // and for each available answer...
+                        for(letter in currentQuestion.answers){
+
+                            //...add an HTmL radio button
+                            answers.push(
+                                `<label>
+                                    <input type="radio" name="question${questionNumber}" value="${letter}">
+                                    ${letter} :
+                                    ${currentQuestion.answers[letter]}
+                                </label>`
+                            );
+                        }
+                        // add this question and its answers to the output
+                        output.push(
+                            `<div class="question">${currentQuestion.question}</div>
+                            <div class="answers">${answers.join('')}</div>`
+                        );
+                    }
+                );
+                
+                //finally combine our output list into one string of HTML and put it on the page
+                quizContainer.innerHTML = output.join('');
+            }
+            function showResults() {
+                const answerContainers = quizContainer.querySelectorAll('.answers');
+                // Keep track of the user's answers
+                let numCorrect = 0;
+                //For each question..
+                myQuestions.forEach((currentQuestion, questionNumber) => {
+                    //Find selected answer
+                    const answerContainer = answerContainers[questionNumber];
+                    const selector = `input[name=question${questionNumber}]:checked`;
+                    const userAnswer = (answerContainer.querySelector(selector) || {}).value;
+                    // If the answer is correct
+                    if (userAnswer === currentQuestion.correctAnswer) {
+                        // add tp the number of correct answers
+                        numCorrect++;
+                        // Color the answers green
+                        answerContainers[questionNumber].style.color = 'green';
+                    }
+                    // If the answer is wrong
+                    else {
+                        answerContainers[questionNumber].style.color = 'red';
+                    }
+                });
+                // Show number of correct answers out of total
+                resultsContainer.innerHTML = `${numCorrect} out of ${myQuestions.length}`;
+            }
+            // Display quiz right away
+            buildQuiz();
+            // On submit show results
+            submitButton.addEventListener('click', showResults);
+        </script>
+        <p> Increased time on social media trains us to become chronically distracted. This will negatively impact your focus in school, relationships, and pursuit of the things that matter most.</p>
+        <h2> Time is Money -Social Media's Business Model</h2>
+        <p> You have probably heard this expression, but it is true! Social media is free because its users are the product it sells. </p>
+        <p> It collects your data to show you ads that will influence you. Then, they show you as many of those ads as possible.</p>
+        <h3> "Social media is free because you pay for it with your time." </h3> 
+        <p>-Dino Ambrosi</p>
+        <h2> How much would you pay for your favorite social media platform?</h2>
+        <p> Hourly Rate x 2 Hours of Social Media a Day x 30 days = Monthly Total Cost if you only spent 2 hrs every day</p>
+        <p> Set your hourly rate, or the amount you would be willing to pay for social media by the hour.</p>
+            <input type="range" id="size2" min="5" max="50" value="20">
+            <p> Hourly Rate: $<span id="dollars">20</span></p>
+            <p> <span style="color:red;">Monthly Total: $<span id="total">1200</span></span></p>
+            <script>
+            const slider2 =
+            document.getElementById("size2");
+            const dollars = document.getElementById("dollars");
+            const total = document.getElementById("total");
+            slider2.addEventListener("input", () => {
+                dollars.textContent = slider2.value;
+                total.textContent= Math.round(slider2.value * 2*30);
+            });
+            </script>
+            <p> Most of us are overpaying for social media.</p>
+            <h3> Find a balance that gives you a good deal out of social media</h3>
+            <p> Do not give your time away for free. Instead, now is the time to build up the things you value. Go pick up a book to build your attention span and your empathy. Pursue that project or hobby that you wanted to start or had forgoten you loved. Reach out to a friend by writting a letter, or even through social media. Social media can help us stay connected,... if we use it right. Your time is valuable, so don't let it slip away for free.
+        
+
+
+
     </body>
 </html>
